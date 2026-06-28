@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AlmacenesApp.ViewModels"
+             x:Class="AlmacenesApp.Views.LoginPage"
+             Title="Login"
+             BackgroundColor="#1A1A2E">
+
+    <ContentPage.BindingContext>
+        <vm:LoginViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+            <!-- Logo / Header -->
+            <VerticalStackLayout Spacing="6" Margin="0,40,0,20">
+                <Label Text="🏪" FontSize="56" HorizontalOptions="Center" />
+                <Label Text="Almacenes Por Ahí"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#E0E0E0"
+                       HorizontalOptions="Center" />
+                <Label Text="Sistema de Gestión de Inventario"
+                       FontSize="13"
+                       TextColor="#9E9E9E"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Card de login -->
+            <Border BackgroundColor="#16213E"
+                    StrokeShape="RoundRectangle 16"
+                    Stroke="#0F3460"
+                    Padding="24">
+                <VerticalStackLayout Spacing="16">
+
+                    <Label Text="Iniciar Sesión"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#E0E0E0" />
+
+                    <!-- Usuario -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Usuario" TextColor="#9E9E9E" FontSize="13" />
+                        <Border StrokeShape="RoundRectangle 8"
+                                Stroke="#0F3460"
+                                BackgroundColor="#0F3460">
+                            <Entry Text="{Binding Usuario}"
+                                   Placeholder="Ingresa tu usuario"
+                                   PlaceholderColor="#616161"
+                                   TextColor="#E0E0E0"
+                                   Margin="4,0" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Contraseña -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Contraseña" TextColor="#9E9E9E" FontSize="13" />
+                        <Border StrokeShape="RoundRectangle 8"
+                                Stroke="#0F3460"
+                                BackgroundColor="#0F3460">
+                            <Entry Text="{Binding Contrasena}"
+                                   IsPassword="True"
+                                   Placeholder="Ingresa tu contraseña"
+                                   PlaceholderColor="#616161"
+                                   TextColor="#E0E0E0"
+                                   Margin="4,0" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Mensaje de error -->
+                    <Label Text="{Binding MensajeError}"
+                           TextColor="#EF5350"
+                           FontSize="13"
+                           IsVisible="{Binding HayError}" />
+
+                    <!-- Botón -->
+                    <Button Text="Ingresar"
+                            Command="{Binding IniciarSesionCommand}"
+                            BackgroundColor="#E94560"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            HeightRequest="48"
+                            Margin="0,8,0,0" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Hint usuarios -->
+            <Label Text="Usuarios de prueba: admin/1234 · empleado1/abcd"
+                   FontSize="11"
+                   TextColor="#616161"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,40" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

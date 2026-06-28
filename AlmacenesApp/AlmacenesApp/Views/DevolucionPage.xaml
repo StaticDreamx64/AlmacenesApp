@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AlmacenesApp.ViewModels"
+             xmlns:models="clr-namespace:AlmacenesApp.Models"
+             x:Class="AlmacenesApp.Views.DevolucionPage"
+             Title="Devoluciones"
+             BackgroundColor="#1A1A2E">
+
+    <ContentPage.BindingContext>
+        <vm:DevolucionViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="2">
+                <Label Text="↩️ Gestión de Devoluciones"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#E0E0E0" />
+                <Label Text="Registra devoluciones y ajusta el stock automáticamente"
+                       FontSize="12"
+                       TextColor="#9E9E9E" />
+            </VerticalStackLayout>
+
+            <!-- Formulario -->
+            <Border BackgroundColor="#16213E"
+                    StrokeShape="RoundRectangle 14"
+                    Stroke="#0F3460"
+                    Padding="18">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Nueva Devolución"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#E0E0E0" />
+
+                    <!-- Cliente -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Nombre del Cliente" TextColor="#9E9E9E" FontSize="13" />
+                        <Border StrokeShape="RoundRectangle 8" Stroke="#0F3460" BackgroundColor="#0F3460">
+                            <Entry Text="{Binding NombreCliente}"
+                                   Placeholder="Ej: Juan Pérez"
+                                   PlaceholderColor="#616161"
+                                   TextColor="#E0E0E0"
+                                   Margin="4,0" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Producto -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Producto a Devolver" TextColor="#9E9E9E" FontSize="13" />
+                        <Border StrokeShape="RoundRectangle 8" Stroke="#0F3460" BackgroundColor="#0F3460">
+                            <Entry Text="{Binding NombreProducto}"
+                                   Placeholder="Ej: Polera Básica Blanco M"
+                                   PlaceholderColor="#616161"
+                                   TextColor="#E0E0E0"
+                                   Margin="4,0" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Cantidad -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Cantidad" TextColor="#9E9E9E" FontSize="13" />
+                        <Border StrokeShape="RoundRectangle 8" Stroke="#0F3460" BackgroundColor="#0F3460">
+                            <Entry Text="{Binding Cantidad}"
+                                   Keyboard="Numeric"
+                                   Placeholder="1"
+                                   PlaceholderColor="#616161"
+                                   TextColor="#E0E0E0"
+                                   Margin="4,0" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Motivo -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Motivo de Devolución" TextColor="#9E9E9E" FontSize="13" />
+                        <Border StrokeShape="RoundRectangle 8" Stroke="#0F3460" BackgroundColor="#0F3460">
+                            <Picker Title="Seleccionar motivo"
+                                    TitleColor="#616161"
+                                    TextColor="#E0E0E0"
+                                    ItemsSource="{Binding OpcionesMotivo}"
+                                    SelectedItem="{Binding Motivo}"
+                                    BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Tipo Resolución -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Tipo de Resolución" TextColor="#9E9E9E" FontSize="13" />
+                        <Border StrokeShape="RoundRectangle 8" Stroke="#0F3460" BackgroundColor="#0F3460">
+                            <Picker Title="Reembolso o Crédito"
+                                    TitleColor="#616161"
+                                    TextColor="#E0E0E0"
+                                    ItemsSource="{Binding OpcionesResolucion}"
+                                    SelectedItem="{Binding TipoResolucion}"
+                                    BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Botón registrar -->
+                    <Button Text="Registrar Devolución"
+                            Command="{Binding RegistrarDevolucionCommand}"
+                            BackgroundColor="#E94560"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            HeightRequest="48"
+                            Margin="0,6,0,0" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Resultado -->
+            <Border BackgroundColor="#1B5E20"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="#388E3C"
+                    Padding="14"
+                    IsVisible="{Binding MostrarResultado}">
+                <Label Text="{Binding MensajeResultado}"
+                       TextColor="#A5D6A7"
+                       FontSize="13"
+                       LineBreakMode="WordWrap" />
+            </Border>
+
+            <!-- Historial -->
+            <Label Text="Historial de Devoluciones"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="#E0E0E0"
+                   Margin="0,8,0,0" />
+
+            <CollectionView ItemsSource="{Binding HistorialDevoluciones}"
+                            HeightRequest="300"
+                            EmptyView="No hay devoluciones registradas aún.">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Devolucion">
+                        <Border Margin="0,4"
+                                BackgroundColor="#16213E"
+                                StrokeShape="RoundRectangle 10"
+                                Stroke="#0F3460"
+                                Padding="12">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding NombreProducto}"
+                                       FontAttributes="Bold"
+                                       TextColor="#E0E0E0"
+                                       FontSize="14" />
+                                <Label Grid.Row="0" Grid.Column="1"
+                                       Text="{Binding MontoDevuelto, StringFormat='${0:N0}'}"
+                                       FontAttributes="Bold"
+                                       TextColor="#66BB6A"
+                                       FontSize="14" />
+                                <Label Grid.Row="1" Grid.Column="0"
+                                       Text="{Binding NombreCliente, StringFormat='Cliente: {0}'}"
+                                       TextColor="#9E9E9E"
+                                       FontSize="12"
+                                       Margin="0,2,0,0" />
+                                <Label Grid.Row="1" Grid.Column="1"
+                                       Text="{Binding TipoResolucion}"
+                                       TextColor="#90CAF9"
+                                       FontSize="12" />
+                                <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                       Text="{Binding MotivoDevolucion}"
+                                       TextColor="#757575"
+                                       FontSize="11"
+                                       Margin="0,2,0,0" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Volver -->
+            <Button Text="← Volver al Inventario"
+                    Command="{Binding VolverInventarioCommand}"
+                    BackgroundColor="#0F3460"
+                    TextColor="#90CAF9"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="44"
+                    Margin="0,4,0,16" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,10 @@
+<api type="debug" assembly-name="AlmacenesApp" mvid="f257f4f50c3e4ddaa0b93c500fe3c7f1">
+  <java-to-managed>
+    <entry java-name="crc640d74521076170690/MainActivity" managed-name="AlmacenesApp.MainActivity, AlmacenesApp" managed-type-token-id="33554441" />
+    <entry java-name="crc640d74521076170690/MainApplication" managed-name="AlmacenesApp.MainApplication, AlmacenesApp" managed-type-token-id="33554442" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc640d74521076170690/MainActivity" managed-name="AlmacenesApp.MainActivity, AlmacenesApp" managed-type-token-id="33554441" />
+    <entry java-name="crc640d74521076170690/MainApplication" managed-name="AlmacenesApp.MainApplication, AlmacenesApp" managed-type-token-id="33554442" />
+  </managed-to-java>
+</api>

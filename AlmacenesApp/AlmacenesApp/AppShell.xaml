@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="AlmacenesApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:AlmacenesApp.Views"
+    Shell.FlyoutBehavior="Disabled">
+
+    <ShellContent
+        x:Name="LoginPage"
+        Route="LoginPage"
+        ContentTemplate="{DataTemplate views:LoginPage}" />
+
+    <ShellContent
+        x:Name="InventarioPage"
+        Route="InventarioPage"
+        ContentTemplate="{DataTemplate views:InventarioPage}" />
+
+    <ShellContent
+        x:Name="DevolucionPage"
+        Route="DevolucionPage"
+        ContentTemplate="{DataTemplate views:DevolucionPage}" />
+
+</Shell>

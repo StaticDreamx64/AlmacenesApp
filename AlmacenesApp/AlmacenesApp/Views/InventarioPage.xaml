@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AlmacenesApp.ViewModels"
+             xmlns:models="clr-namespace:AlmacenesApp.Models"
+             x:Class="AlmacenesApp.Views.InventarioPage"
+             Title="Inventario"
+             BackgroundColor="#1A1A2E">
+
+    <ContentPage.BindingContext>
+        <vm:InventarioViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="2">
+            <Label Text="📦 Inventario"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#E0E0E0" />
+            <Label Text="Almacenes Por Ahí — Stock en tiempo real"
+                   FontSize="12"
+                   TextColor="#9E9E9E" />
+        </VerticalStackLayout>
+
+        <!-- Buscador -->
+        <Border Grid.Row="1"
+                StrokeShape="RoundRectangle 10"
+                Stroke="#0F3460"
+                BackgroundColor="#16213E">
+            <SearchBar Text="{Binding TextoBusqueda}"
+                       Placeholder="Buscar por nombre, color, talla..."
+                       PlaceholderColor="#616161"
+                       TextColor="#E0E0E0"
+                       BackgroundColor="Transparent"
+                       CancelButtonColor="#E94560" />
+        </Border>
+
+        <!-- Lista de productos -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding ProductosFiltrados}"
+                        EmptyView="No se encontraron productos.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Producto">
+                    <Border Margin="0,4"
+                            BackgroundColor="#16213E"
+                            StrokeShape="RoundRectangle 12"
+                            Stroke="#0F3460"
+                            Padding="14">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+
+                            <!-- Nombre -->
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding Nombre}"
+                                   FontAttributes="Bold"
+                                   FontSize="15"
+                                   TextColor="#E0E0E0" />
+
+                            <!-- Precio -->
+                            <Label Grid.Row="0" Grid.Column="1"
+                                   Text="{Binding Precio, StringFormat='${0:N0}'}"
+                                   FontAttributes="Bold"
+                                   FontSize="15"
+                                   TextColor="#E94560" />
+
+                            <!-- Talla / Color -->
+                            <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Spacing="8" Margin="0,4,0,0">
+                                <Border BackgroundColor="#0F3460" StrokeShape="RoundRectangle 4" Padding="6,2">
+                                    <Label Text="{Binding Talla, StringFormat='Talla {0}'}"
+                                           FontSize="11" TextColor="#90CAF9" />
+                                </Border>
+                                <Border BackgroundColor="#0F3460" StrokeShape="RoundRectangle 4" Padding="6,2">
+                                    <Label Text="{Binding Color}"
+                                           FontSize="11" TextColor="#90CAF9" />
+                                </Border>
+                                <Border BackgroundColor="#1B5E20" StrokeShape="RoundRectangle 4" Padding="6,2">
+                                    <Label Text="{Binding Categoria}"
+                                           FontSize="11" TextColor="#A5D6A7" />
+                                </Border>
+                            </HorizontalStackLayout>
+
+                            <!-- Stock -->
+                            <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                   Margin="0,6,0,0"
+                                   FontSize="12"
+                                   TextColor="#9E9E9E">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Stock disponible: " />
+                                        <Span Text="{Binding Stock}"
+                                              FontAttributes="Bold"
+                                              TextColor="#66BB6A" />
+                                        <Span Text=" unidades" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Botón Devoluciones -->
+        <Button Grid.Row="3"
+                Text="📋 Gestionar Devoluciones"
+                Command="{Binding IrADevolucionesCommand}"
+                BackgroundColor="#E94560"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HeightRequest="48"
+                Margin="0,4,0,8" />
+
+    </Grid>
+</ContentPage>
